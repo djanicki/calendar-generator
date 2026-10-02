@@ -6,14 +6,18 @@ namespace App\Controller;
 
 use App\Application\Service\CalendarGenerationService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class PreviewController extends AbstractController
 {
     public function __construct(
-        private readonly CalendarGenerationService $generationService
+        private readonly CalendarGenerationService $generationService,
+        #[Autowire(service: 'limiter.calendar_generation')]
+        private readonly RateLimiterFactory $calendarGenerationLimiter,
     ) {}
 
     #[Route(path: '/preview', name: 'app_preview', methods: ['GET'])]
@@ -52,6 +56,16 @@ final class PreviewController extends AbstractController
     #[Route(path: '/preview/generate', name: 'app_preview_generate', methods: ['POST'])]
     public function generate(Request $request): Response
     {
+        $limit = $this->calendarGenerationLimiter->create($request->getClientIp() ?? 'unknown')->consume();
+
+        if (!$limit->isAccepted()) {
+            $retryAfter = $limit->getRetryAfter();
+            $response = new Response('Too many calendar generation requests.', Response::HTTP_TOO_MANY_REQUESTS);
+            $response->headers->set('Retry-After', (string) max(1, $retryAfter->getTimestamp() - time()));
+
+            return $response;
+        }
+
         $currentMonth = (int) date('n');
         $currentYear = (int) date('Y');
 
