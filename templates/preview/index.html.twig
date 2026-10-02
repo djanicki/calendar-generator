@@ -31,6 +31,7 @@
                 <span class="icon">&larr;</span> {{ 'preview.btn_back'|trans }}
             </a>
             <form action="{{ path('app_preview_generate') }}" method="POST">
+                <input type="hidden" name="generation_token" value="{{ generationToken }}">
                 <input type="hidden" name="month" value="{{ grid.month }}">
                 <input type="hidden" name="year" value="{{ grid.year }}">
                 <input type="hidden" name="first_day" value="{{ grid.startDayOfWeek }}">

@@ -29,6 +29,8 @@ services:
     App\Domain\Service\CalendarImageRendererInterface:
         class: App\Infrastructure\Service\GdCalendarImageRenderer
 
+    App\Application\Port\CalendarGenerationTokenStoreInterface:
+        class: App\Infrastructure\Security\SessionCalendarGenerationTokenStore
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
-
