@@ -2,6 +2,14 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    rate_limiter:
+        calendar_generation:
+            policy: 'token_bucket'
+            limit: 3
+            rate:
+                interval: '10 minutes'
+                amount: 3
+
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 

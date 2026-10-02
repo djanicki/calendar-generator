@@ -7,10 +7,27 @@ namespace App\Tests\Controller;
 use App\Domain\Model\Calendar;
 use App\Domain\Repository\CalendarRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Uid\Uuid;
 
 final class DownloadControllerTest extends WebTestCase
 {
+    public function testCalendarGenerationIsRateLimitedPerClientIp(): void
+    {
+        $client = static::createClient();
+        $server = $this->generationServer('198.51.100.25');
+
+        for ($attempt = 0; $attempt < 3; ++$attempt) {
+            $client->request('POST', '/preview/generate', [], [], $server);
+            self::assertResponseRedirects();
+        }
+
+        $client->request('POST', '/preview/generate', [], [], $server);
+
+        self::assertResponseStatusCodeSame(429);
+        self::assertGreaterThan(0, (int) $client->getResponse()->headers->get('Retry-After'));
+    }
+
     public function testDownloadPageNotFoundWithInvalidToken(): void
     {
         $client = static::createClient();
@@ -48,6 +65,7 @@ final class DownloadControllerTest extends WebTestCase
     public function testCalendarGenerationAndDownloadFlow(): void
     {
         $client = static::createClient();
+        $server = $this->generationServer('198.51.100.26');
         $container = self::getContainer();
         $repository = $container->get(CalendarRepositoryInterface::class);
         $generatedCalendarsDir = $container->getParameter('kernel.project_dir') . '/' . $_ENV['GENERATED_CALENDARS_DIR'];
@@ -56,8 +74,8 @@ final class DownloadControllerTest extends WebTestCase
         $client->request('POST', '/preview/generate', [
             'month' => 12,
             'year' => 2026,
-            'first_day' => 'monday'
-        ]);
+            'first_day' => 'monday',
+        ], [], $server);
 
         self::assertResponseRedirects();
         $client->followRedirect();
@@ -100,6 +118,7 @@ final class DownloadControllerTest extends WebTestCase
     public function testCalendarGenerationAndDownloadFlowClassic(): void
     {
         $client = static::createClient();
+        $server = $this->generationServer('198.51.100.27');
         $container = self::getContainer();
         $repository = $container->get(CalendarRepositoryInterface::class);
         $generatedCalendarsDir = $container->getParameter('kernel.project_dir') . '/' . $_ENV['GENERATED_CALENDARS_DIR'];
@@ -109,8 +128,8 @@ final class DownloadControllerTest extends WebTestCase
             'month' => 10,
             'year' => 2026,
             'first_day' => 'sunday',
-            'template' => 'classic'
-        ]);
+            'template' => 'classic',
+        ], [], $server);
 
         self::assertResponseRedirects();
         $client->followRedirect();
@@ -148,5 +167,17 @@ final class DownloadControllerTest extends WebTestCase
         if (file_exists($filePath)) {
             unlink($filePath);
         }
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function generationServer(string $clientIp): array
+    {
+        /** @var RateLimiterFactory $limiter */
+        $limiter = self::getContainer()->get('limiter.calendar_generation');
+        $limiter->create($clientIp)->reset();
+
+        return ['REMOTE_ADDR' => $clientIp];
     }
 }
