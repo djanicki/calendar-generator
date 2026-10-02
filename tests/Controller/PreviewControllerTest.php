@@ -40,6 +40,7 @@ final class PreviewControllerTest extends WebTestCase
 
         // Assert hidden template input is modern
         self::assertSelectorExists('form input[name="template"][value="modern"]');
+        self::assertSelectorExists('form input[name="generation_token"]');
 
         // Assert generate button is present
         $downloadButton = $crawler->filter('.preview-actions button:contains("Generate")');
@@ -86,5 +87,22 @@ final class PreviewControllerTest extends WebTestCase
         self::assertSelectorTextContains('.calendar-header h2', $currentMonthName);
         self::assertSelectorTextContains('.calendar-header .calendar-year', $currentYear);
         self::assertSelectorExists('.calendar-paper.template-modern');
+    }
+
+    public function testGenerationTokenIsBoundToPreviewOptions(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/preview?month=6&year=2026&first_day=monday&template=modern');
+        $token = $crawler->filter('input[name="generation_token"]')->attr('value');
+
+        $client->request('POST', '/preview/generate', [
+            'month' => 7,
+            'year' => 2026,
+            'first_day' => 'monday',
+            'template' => 'modern',
+            'generation_token' => $token,
+        ]);
+
+        self::assertResponseStatusCodeSame(403);
     }
 }

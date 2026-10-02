@@ -18,11 +18,33 @@ final class DownloadControllerTest extends WebTestCase
         $server = $this->generationServer('198.51.100.25');
 
         for ($attempt = 0; $attempt < 3; ++$attempt) {
-            $client->request('POST', '/preview/generate', [], [], $server);
+            $client->request('POST', '/preview/generate', [
+                'month' => 6,
+                'year' => 2026,
+                'first_day' => 'monday',
+                'template' => 'modern',
+                'generation_token' => $this->generationToken($client, [
+                    'month' => 6,
+                    'year' => 2026,
+                    'first_day' => 'monday',
+                    'template' => 'modern',
+                ], $server),
+            ], [], $server);
             self::assertResponseRedirects();
         }
 
-        $client->request('POST', '/preview/generate', [], [], $server);
+        $client->request('POST', '/preview/generate', [
+            'month' => 6,
+            'year' => 2026,
+            'first_day' => 'monday',
+            'template' => 'modern',
+            'generation_token' => $this->generationToken($client, [
+                'month' => 6,
+                'year' => 2026,
+                'first_day' => 'monday',
+                'template' => 'modern',
+            ], $server),
+        ], [], $server);
 
         self::assertResponseStatusCodeSame(429);
         self::assertGreaterThan(0, (int) $client->getResponse()->headers->get('Retry-After'));
@@ -69,12 +91,20 @@ final class DownloadControllerTest extends WebTestCase
         $container = self::getContainer();
         $repository = $container->get(CalendarRepositoryInterface::class);
         $generatedCalendarsDir = $container->getParameter('kernel.project_dir') . '/' . $_ENV['GENERATED_CALENDARS_DIR'];
+        $generationToken = $this->generationToken($client, [
+            'month' => 12,
+            'year' => 2026,
+            'first_day' => 'monday',
+            'template' => 'modern',
+        ], $server);
 
         // 1. Post to generate a calendar
         $client->request('POST', '/preview/generate', [
             'month' => 12,
             'year' => 2026,
             'first_day' => 'monday',
+            'template' => 'modern',
+            'generation_token' => $generationToken,
         ], [], $server);
 
         self::assertResponseRedirects();
@@ -109,6 +139,15 @@ final class DownloadControllerTest extends WebTestCase
         self::assertStringContainsString('attachment', (string) $response->headers->get('Content-Disposition'));
         self::assertStringContainsString($calendar->getGeneratedFile(), (string) $response->headers->get('Content-Disposition'));
 
+        $client->request('POST', '/preview/generate', [
+            'month' => 12,
+            'year' => 2026,
+            'first_day' => 'monday',
+            'template' => 'modern',
+            'generation_token' => $generationToken,
+        ], [], $server);
+        self::assertResponseStatusCodeSame(403);
+
         // Cleanup generated file
         if (file_exists($filePath)) {
             unlink($filePath);
@@ -122,6 +161,12 @@ final class DownloadControllerTest extends WebTestCase
         $container = self::getContainer();
         $repository = $container->get(CalendarRepositoryInterface::class);
         $generatedCalendarsDir = $container->getParameter('kernel.project_dir') . '/' . $_ENV['GENERATED_CALENDARS_DIR'];
+        $generationToken = $this->generationToken($client, [
+            'month' => 10,
+            'year' => 2026,
+            'first_day' => 'sunday',
+            'template' => 'classic',
+        ], $server);
 
         // 1. Post to generate a calendar with classic template
         $client->request('POST', '/preview/generate', [
@@ -129,6 +174,7 @@ final class DownloadControllerTest extends WebTestCase
             'year' => 2026,
             'first_day' => 'sunday',
             'template' => 'classic',
+            'generation_token' => $generationToken,
         ], [], $server);
 
         self::assertResponseRedirects();
@@ -179,5 +225,19 @@ final class DownloadControllerTest extends WebTestCase
         $limiter->create($clientIp)->reset();
 
         return ['REMOTE_ADDR' => $clientIp];
+    }
+
+    /**
+     * @param array<string, int|string> $parameters
+     * @param array<string, string> $server
+     */
+    private function generationToken(\Symfony\Bundle\FrameworkBundle\KernelBrowser $client, array $parameters, array $server): string
+    {
+        $crawler = $client->request('GET', '/preview', $parameters, [], $server);
+        $token = $crawler->filter('input[name="generation_token"]')->attr('value');
+
+        self::assertNotNull($token);
+
+        return $token;
     }
 }

@@ -86,7 +86,8 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ]
+        ],
+        "unit-tests": "APP_ENV=test APP_DEBUG=1 bin/phpunit"
     },
     "conflict": {
         "symfony/symfony": "*"
