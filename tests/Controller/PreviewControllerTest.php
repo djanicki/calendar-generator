@@ -105,4 +105,18 @@ final class PreviewControllerTest extends WebTestCase
 
         self::assertResponseStatusCodeSame(403);
     }
+
+    public function testCalendarGenerationIsForbiddenWithoutToken(): void
+    {
+        $client = static::createClient();
+
+        $client->request('POST', '/preview/generate', [
+            'month' => 6,
+            'year' => 2026,
+            'first_day' => 'monday',
+            'template' => 'modern',
+        ]);
+
+        self::assertResponseStatusCodeSame(403);
+    }
 }
