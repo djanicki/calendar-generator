@@ -16,38 +16,68 @@ final class DownloadControllerTest extends WebTestCase
     {
         $client = static::createClient();
         $server = $this->generationServer('198.51.100.25');
+        /** @var RateLimiterFactory $limiter */
+        $limiter = self::getContainer()->get('limiter.calendar_generation');
 
         for ($attempt = 0; $attempt < 3; ++$attempt) {
-            $client->request('POST', '/preview/generate', [
-                'month' => 6,
-                'year' => 2026,
-                'first_day' => 'monday',
-                'template' => 'modern',
-                'generation_token' => $this->generationToken($client, [
-                    'month' => 6,
-                    'year' => 2026,
-                    'first_day' => 'monday',
-                    'template' => 'modern',
-                ], $server),
-            ], [], $server);
-            self::assertResponseRedirects();
+            self::assertTrue($limiter->create('198.51.100.25')->consume()->isAccepted());
         }
 
-        $client->request('POST', '/preview/generate', [
+        $parameters = [
             'month' => 6,
             'year' => 2026,
             'first_day' => 'monday',
             'template' => 'modern',
-            'generation_token' => $this->generationToken($client, [
-                'month' => 6,
-                'year' => 2026,
-                'first_day' => 'monday',
-                'template' => 'modern',
-            ], $server),
-        ], [], $server);
+        ];
+        $token = $this->generationToken($client, $parameters, $server);
+        $client->request('POST', '/preview/generate', $parameters + ['generation_token' => $token], [], $server);
 
         self::assertResponseStatusCodeSame(429);
         self::assertGreaterThan(0, (int) $client->getResponse()->headers->get('Retry-After'));
+    }
+
+    public function testRateLimiterKeepsSeparateBucketsPerClientIp(): void
+    {
+        static::createClient();
+        /** @var RateLimiterFactory $limiter */
+        $limiter = self::getContainer()->get('limiter.calendar_generation');
+        $firstIpLimiter = $limiter->create('198.51.100.29');
+        $secondIpLimiter = $limiter->create('198.51.100.30');
+        $firstIpLimiter->reset();
+        $secondIpLimiter->reset();
+
+        for ($attempt = 0; $attempt < 3; ++$attempt) {
+            self::assertTrue($firstIpLimiter->consume()->isAccepted());
+        }
+
+        self::assertFalse($firstIpLimiter->consume()->isAccepted());
+        self::assertTrue($secondIpLimiter->consume()->isAccepted());
+    }
+
+    public function testRateLimitedSubmissionConsumesItsGenerationToken(): void
+    {
+        $client = static::createClient();
+        $server = $this->generationServer('198.51.100.28');
+        /** @var RateLimiterFactory $limiter */
+        $limiter = self::getContainer()->get('limiter.calendar_generation');
+
+        for ($attempt = 0; $attempt < 3; ++$attempt) {
+            self::assertTrue($limiter->create('198.51.100.28')->consume()->isAccepted());
+        }
+
+        $parameters = [
+            'month' => 6,
+            'year' => 2026,
+            'first_day' => 'monday',
+            'template' => 'modern',
+        ];
+        $token = $this->generationToken($client, $parameters, $server);
+
+        $client->request('POST', '/preview/generate', $parameters + ['generation_token' => $token], [], $server);
+        self::assertResponseStatusCodeSame(429);
+
+        $client->request('POST', '/preview/generate', $parameters + ['generation_token' => $token], [], $server);
+        self::assertResponseStatusCodeSame(403);
     }
 
     public function testDownloadPageNotFoundWithInvalidToken(): void
