@@ -2,15 +2,31 @@ menu:
   home: "Strona główna"
   about: "O projekcie"
   terms_and_conditions: "Regulamin"
+  privacy_policy: "Polityka prywatności"
 
 app:
   title: "Generator Kalendarza"
 
 about:
   page_title: "O projekcie"
-  heading: "O Generatorze Kalendarza"
-  description: "Ta aplikacja umożliwia łatwe tworzenie i drukowanie spersonalizowanych kalendarzy. Naszym celem jest zapewnienie przejrzystego, przyjaznego dla użytkownika interfejsu, który stawia na prostotę i efektywność."
-  coming_soon: "Więcej szczegółów dotyczących funkcji i rozwoju pojawi się tutaj wkrótce."
+  heading: "Generator Kalendarza"
+  description: >
+    To mój osobisty projekt hobbystyczny, prezentowany jako część portfolio
+    programistycznego. Nie jest nastawiony na osiąganie zysku - bezpośrednio ani
+    pośrednio - nie korzysta z reklam ani dotacji i nie służy promocji usług lub
+    pozyskiwaniu klientów.
+  features_heading: "Jak działa generator"
+  features: >
+    Wybierz miesiąc, rok, pierwszy dzień tygodnia oraz jeden z dwóch szablonów:
+    nowoczesny lub klasyczny. Możesz obejrzeć podgląd, a następnie pobrać
+    kalendarz jako obraz PNG. Korzystanie nie wymaga konta ani podawania adresu
+    e-mail.
+  scope_heading: "Zakres projektu"
+  scope: >
+    Kalendarz przedstawia układ dni w wybranym miesiącu. Nie zawiera listy świąt
+    ani indywidualnych wydarzeń. Przed użyciem lub wydrukiem sprawdź wygenerowany
+    plik. Projekt jest rozwijany hobbystycznie, dlatego jego funkcje i dostępność
+    mogą się zmieniać.
 
 download:
   page_title: "Twój kalendarz jest gotowy"

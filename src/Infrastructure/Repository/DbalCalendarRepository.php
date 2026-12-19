@@ -43,6 +43,36 @@ final class DbalCalendarRepository implements CalendarRepositoryInterface
             return null;
         }
 
+        return $this->calendarFromRow($row);
+    }
+
+    public function findExpiredBefore(\DateTimeImmutable $cutoff): array
+    {
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT id, LOWER(HEX(token)) AS token_hex, sel_month, sel_year, monday_first, generated_file, expires_at, created_at
+             FROM calendars
+             WHERE expires_at <= :cutoff
+             ORDER BY expires_at ASC',
+            ['cutoff' => $cutoff->format('Y-m-d H:i:s')]
+        );
+
+        return array_map($this->calendarFromRow(...), $rows);
+    }
+
+    public function deleteExpiredById(int $id, \DateTimeImmutable $cutoff): void
+    {
+        $this->connection->executeStatement(
+            'DELETE FROM calendars WHERE id = :id AND expires_at <= :cutoff',
+            [
+                'id' => $id,
+                'cutoff' => $cutoff->format('Y-m-d H:i:s'),
+            ]
+        );
+    }
+
+    /** @param array<string, mixed> $row */
+    private function calendarFromRow(array $row): Calendar
+    {
         $tokenHex = $row['token_hex'];
         $formattedToken = sprintf(
             '%s-%s-%s-%s-%s',

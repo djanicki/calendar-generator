@@ -1,0 +1,160 @@
+legal:
+  contact_label: "Kontakt:"
+  configuration_missing: "Informacja nie została skonfigurowana."
+
+terms:
+  page_title: "Regulamin Generatora Kalendarza"
+  last_updated: "Ostatnia aktualizacja: 19.12.2026"
+  intro: >
+    Regulamin opisuje korzystanie z bezpłatnego, hobbystycznego generatora kalendarzy.
+    Klikając „Generuj”, akceptujesz poniższe zasady.
+  operator:
+    title: "Operator i kontakt"
+    name: "Projekt prowadzi %name% jako osobisty projekt hobbystyczny."
+  sections:
+    service:
+      title: "1. Zakres usługi"
+      content: >
+        Serwis pozwala wybrać miesiąc, rok, układ dni tygodnia i szablon, obejrzeć
+        podgląd, a następnie wygenerować i pobrać plik kalendarza. Korzystanie z
+        serwisu jest bezpłatne; nie wymaga konta ani podania adresu e-mail.
+    requirements:
+      title: "2. Wymagania techniczne"
+      content: >
+        Do korzystania potrzebujesz dostępu do Internetu, aktualnej przeglądarki
+        obsługującej JavaScript oraz możliwości używania sesyjnych plików cookie.
+        Wyłączenie cookie sesyjnych może uniemożliwić generowanie kalendarza.
+    contract:
+      title: "3. Rozpoczęcie i zakończenie korzystania"
+      content: >
+        Korzystanie z podglądu rozpoczyna się po jego wyświetleniu. Usługa
+        generowania jest zamawiana przez kliknięcie „Generuj”. Możesz w każdej
+        chwili zakończyć korzystanie, opuszczając serwis. Link do pobrania działa
+        przez godzinę od wygenerowania kalendarza.
+    acceptable_use:
+      title: "4. Zasady korzystania"
+      content: >
+        Nie wolno korzystać z serwisu w sposób bezprawny, dostarczać za jego
+        pośrednictwem treści bezprawnych, obchodzić ograniczeń generowania ani
+        zakłócać działania serwisu. Formularz przyjmuje wyłącznie ustawienia
+        kalendarza; nie służy do przesyłania tekstu, plików ani danych osobowych.
+    output:
+      title: "5. Wygenerowane kalendarze"
+      content: >
+        Kalendarz przedstawia układ dni dla wybranego miesiąca. Nie zawiera listy
+        świąt ani indywidualnych wydarzeń. Przed drukiem lub innym wykorzystaniem
+        sprawdź wygenerowany plik. Możesz pobierać, drukować i udostępniać pliki
+        kalendarzy, z uwzględnieniem praw do użytych elementów zewnętrznych.
+    complaints:
+      title: "6. Reklamacje"
+      content: >
+        Reklamację dotyczącą działania generatora możesz wysłać na adres e-mail
+        podany w sekcji „Operator i kontakt”. Opisz problem i wskaż, czego
+        dotyczy zgłoszenie. Odpowiedź otrzymasz w ciągu 14 dni kalendarzowych.
+    changes:
+      title: "7. Dostępność i zmiany"
+      content: >
+        Serwis jest projektem hobbystycznym i może być czasowo niedostępny z powodu
+        prac technicznych albo zostać zmieniony lub zakończony. Jeśli to możliwe,
+        informacja o planowanych dłuższych przerwach lub istotnych zmianach pojawi
+        się na stronie. Zmiany regulaminu dotyczą korzystania po dacie aktualizacji.
+    liability:
+      title: "8. Dokładność i odpowiedzialność"
+      content: >
+        Dokładam starań, by układ kalendarza był poprawny, ale nie gwarantuję
+        nieprzerwanej dostępności ani braku błędów. Sprawdź plik przed użyciem.
+        Regulamin nie wyłącza odpowiedzialności ani praw użytkownika w zakresie,
+        w jakim wyłączenie byłoby niedozwolone przez prawo.
+    law:
+      title: "9. Prawo właściwe"
+      content: >
+        Do regulaminu stosuje się prawo polskie, z poszanowaniem bezwzględnie
+        obowiązujących praw użytkownika wynikających z przepisów.
+
+privacy:
+  page_title: "Polityka prywatności"
+  last_updated: "Ostatnia aktualizacja: 19.12.2026"
+  intro: >
+    Generator jest osobistym projektem hobbystycznym, nie służy zarabianiu,
+    reklamie ani pozyskiwaniu klientów. Nie ma kont, newslettera ani analityki.
+  controller:
+    title: "Administrator danych"
+    name: "Administratorem danych związanych z serwisem jest %name%."
+  sections:
+    data:
+      title: "1. Jakie dane są przetwarzane"
+      content: >
+        Serwis nie prosi o imię, nazwisko ani e-mail przy generowaniu kalendarza.
+        Przetwarza wybrane ustawienia (miesiąc, rok, początek tygodnia i szablon),
+        losowy token oraz plik kalendarza. W celu ochrony przed nadużyciami
+        aplikacja wykorzystuje adres IP. Serwer i hosting mogą zapisywać dane
+        techniczne żądań, takie jak IP, adres żądanej strony, czas, przeglądarka
+        i informacje o błędach. Sesja przechowuje tymczasowy token generowania
+        oraz wybrany język. Adres IP jest automatycznie przekazywany przez
+        przeglądarkę podczas połączenia; bez niego serwis nie może odpowiedzieć
+        na żądanie.
+    purposes:
+      title: "2. Cele i podstawy przetwarzania"
+      content: >
+        Ustawienia są używane do przygotowania kalendarza, a token sesyjny do
+        bezpiecznego dokończenia generowania. IP i logi techniczne są używane do
+        ograniczania nadużyć, ochrony i utrzymania serwisu. Podstawą przetwarzania
+        danych technicznych jest prawnie uzasadniony interes administratora w
+        zapewnieniu bezpieczeństwa i działania serwisu (art. 6 ust. 1 lit. f RODO).
+        Dane podane w korespondencji e-mail są używane do udzielenia odpowiedzi,
+        obsługi reklamacji oraz ewentualnej ochrony przed roszczeniami, na podstawie
+        prawnie uzasadnionego interesu administratora (art. 6 ust. 1 lit. f RODO).
+    recipients:
+      title: "3. Hosting i odbiorcy danych"
+      provider: "Serwis jest utrzymywany przez %provider%; główny region hostingu to %region%."
+      provider_unconfigured: >
+        Dostawcę hostingu i region przechowywania określa konfiguracja usługi.
+      content: >
+        Dostawca hostingu może przetwarzać dane techniczne i przechowywać dane
+        serwisu w celu świadczenia hostingu. Szczegóły przetwarzania oraz lista
+        ewentualnych podwykonawców wynikają z warunków usługi i umowy powierzenia.
+        Jeśli napiszesz e-mail, jego dostawcą będzie również operator poczty
+        elektronicznej administratora. Serwis nie korzysta z zewnętrznych narzędzi
+        analitycznych ani zdalnych fontów.
+    retention:
+      title: "4. Okres przechowywania"
+      content: >
+        Link do pobrania działa przez maksymalnie godzinę. Wygasły rekord i plik
+        są usuwane przy najbliższym uruchomieniu zadania porządkowego. Przy
+        uruchamianiu go co 15 minut kalendarz pozostaje w aktywnym systemie
+        maksymalnie około godzinę i 15 minut. Token generowania jest ważny przez
+        10 minut. Cookie sesyjne jest usuwane po zakończeniu sesji przeglądarki;
+        dane sesji na serwerze są usuwane zgodnie z konfiguracją sesji. Korespondencja
+        e-mail jest przechowywana w skrzynce administratora do obsłużenia sprawy,
+        a następnie tak długo, jak jest to potrzebne do ustalenia, dochodzenia lub
+        obrony roszczeń.
+      backups: "Kopie zapasowe hostingu mogą być przechowywane przez: %period%."
+      backups_unconfigured: >
+        Okres przechowywania kopii zapasowych wynika z warunków wybranego pakietu
+        hostingowego.
+      logs: "Logi serwera są przechowywane przez: %period%."
+      logs_unconfigured: >
+        Okres przechowywania logów serwera wynika z warunków wybranego pakietu
+        hostingowego.
+    cookies:
+      title: "5. Cookie i podobne technologie"
+      content: >
+        Serwis używa wyłącznie niezbędnego cookie sesyjnego do obsługi tokenu
+        generowania i zapamiętania wybranego języka. Nie używa cookie reklamowych
+        ani analitycznych. Cookie jest potrzebne do wykonania funkcji wybranej
+        przez użytkownika; nie jest używane do śledzenia jego aktywności.
+    rights:
+      title: "6. Prawa użytkownika"
+      content: >
+        Możesz żądać dostępu do swoich danych, ich sprostowania, usunięcia lub
+        ograniczenia przetwarzania oraz - w przypadkach przewidzianych prawem -
+        wnieść sprzeciw. Masz także prawo złożyć skargę do Prezesa Urzędu Ochrony
+        Danych Osobowych. W sprawie danych skontaktuj się z administratorem
+        przez adres e-mail podany powyżej. Inspektor ochrony danych nie został
+        wyznaczony.
+    changes:
+      title: "7. Zmiany polityki"
+      content: >
+        Polityka może być aktualizowana, gdy zmieni się sposób działania serwisu,
+        hosting lub obowiązujące przepisy. Aktualna wersja jest publikowana na
+        tej stronie.

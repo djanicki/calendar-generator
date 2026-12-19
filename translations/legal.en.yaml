@@ -1,0 +1,154 @@
+legal:
+  contact_label: "Contact:"
+  configuration_missing: "This information has not been configured."
+
+terms:
+  page_title: "Calendar Generator Terms"
+  last_updated: "Last updated: 19 December 2026"
+  intro: >
+    These terms describe use of this free, non-commercial hobby calendar generator.
+    By clicking Generate, you agree to these terms.
+  operator:
+    title: "Operator and contact"
+    name: "The project is run by %name% as a personal hobby project."
+  sections:
+    service:
+      title: "1. Service scope"
+      content: >
+        The Service lets you select a month, year, week start day, and template,
+        preview the calendar, then generate and download a calendar file. The
+        Service is free and does not require an account or an email address.
+    requirements:
+      title: "2. Technical requirements"
+      content: >
+        You need Internet access, a current browser that supports JavaScript, and
+        session cookies enabled. Disabling session cookies may prevent calendar
+        generation.
+    contract:
+      title: "3. Starting and ending use"
+      content: >
+        Use of the preview begins when it is displayed. The generation service is
+        requested by clicking Generate. You may stop using the Service at any
+        time by leaving it. A download link works for one hour after generation.
+    acceptable_use:
+      title: "4. Acceptable use"
+      content: >
+        You must not use the Service unlawfully, provide unlawful content through
+        it, bypass generation limits, or disrupt the Service. The form accepts
+        calendar settings only; it is not for submitting text, files, or personal
+        data.
+    output:
+      title: "5. Generated calendars"
+      content: >
+        A calendar shows the day layout for the selected month. It does not list
+        public holidays or personal events. Check the generated file before
+        printing or other use. You may download, print, and share calendar files,
+        subject to any rights in third-party elements used in them.
+    complaints:
+      title: "6. Complaints"
+      content: >
+        You may send a complaint about the generator by email to the address in
+        “Operator and contact”. Describe the issue and what it relates to. A reply
+        will be sent within 14 calendar days.
+    changes:
+      title: "7. Availability and changes"
+      content: >
+        This is a hobby project. The Service may be temporarily unavailable for
+        maintenance, changed, or discontinued. Where practical, the site will
+        announce planned longer outages or material changes. Terms changes apply
+        to use after their update date.
+    liability:
+      title: "8. Accuracy and responsibility"
+      content: >
+        I make reasonable efforts to generate a correct calendar layout, but do
+        not guarantee uninterrupted availability or error-free operation. Check
+        the file before use. These terms do not exclude liability or user rights
+        where the law does not allow an exclusion.
+    law:
+      title: "9. Applicable law"
+      content: >
+        Polish law applies to these terms, without limiting any mandatory rights
+        users have under applicable law.
+
+privacy:
+  page_title: "Privacy Policy"
+  last_updated: "Last updated: 19 December 2026"
+  intro: >
+    The Calendar Generator is a personal hobby project. It is not operated for
+    profit, advertising, or client acquisition. It has no accounts, newsletter,
+    or analytics.
+  controller:
+    title: "Data controller"
+    name: "%name% is the controller of personal data processed in connection with the Service."
+  sections:
+    data:
+      title: "1. Personal data processed"
+      content: >
+        The Service does not ask for your name or email to generate a calendar.
+        It processes the selected settings (month, year, week start day, and
+        template), a random token, and the calendar file. The application uses
+        your IP address to limit abuse. The server and host may record technical
+        request data such as IP address, requested page, time, browser, and error
+        information. The session stores a temporary generation token and your
+        language choice. Your IP address is automatically sent by your browser
+        when it connects; the Service cannot answer a request without it.
+    purposes:
+      title: "2. Purposes and legal bases"
+      content: >
+        Calendar settings are used to prepare the calendar; a session token is
+        used to complete generation securely. IP addresses and technical logs
+        are used to limit abuse, protect, and maintain the Service. The legal
+        basis for processing technical data is the controller’s legitimate
+        interest in service security and operation (Article 6(1)(f) GDPR). Data
+        in email correspondence is used to reply, handle complaints, and defend
+        possible claims, based on the controller’s legitimate interest
+        (Article 6(1)(f) GDPR).
+    recipients:
+      title: "3. Hosting and recipients"
+      provider: "The Service is hosted by %provider%; the primary hosting region is %region%."
+      provider_unconfigured: >
+        The hosting provider and storage region are determined by the Service configuration.
+      content: >
+        The hosting provider may process technical data and store Service data to
+        provide its hosting service. Processing details and any subprocessors are
+        set out in the service terms and data processing agreement. If you send
+        an email, your message is also processed by the controller’s email
+        provider. The Service does not use external analytics or remotely loaded
+        fonts.
+    retention:
+      title: "4. Retention periods"
+      content: >
+        A download link works for up to one hour. The expired record and file are
+        removed at the next run of the cleanup task. If the task runs every 15
+        minutes, a calendar remains in the active system for at most about one
+        hour and 15 minutes. A generation token is valid for 10 minutes. The
+        session cookie is removed when the browser session ends; server-side
+        session data is removed according to the session settings. Email
+        correspondence is kept in the controller’s mailbox to handle the matter,
+        then for as long as needed to establish, exercise, or defend claims.
+      backups: "Hosting backups may be retained for: %period%."
+      backups_unconfigured: >
+        Backup retention is determined by the terms of the selected hosting plan.
+      logs: "Server logs are retained for: %period%."
+      logs_unconfigured: >
+        Server log retention is determined by the terms of the selected hosting plan.
+    cookies:
+      title: "5. Cookies and similar technologies"
+      content: >
+        The Service uses only a necessary session cookie to handle the generation
+        token and remember your language choice. It does not use advertising or
+        analytics cookies. The cookie is needed to provide the feature requested
+        by the user and is not used to track activity.
+    rights:
+      title: "6. Your rights"
+      content: >
+        You may request access to, rectification, erasure, or restriction of your
+        personal data and, where provided by law, object to processing. You may
+        also lodge a complaint with the President of the Polish Personal Data
+        Protection Office (UODO). Contact the controller at the email address
+        above about your data. No data protection officer has been appointed.
+    changes:
+      title: "7. Changes to this policy"
+      content: >
+        This policy may be updated if the Service, hosting, or applicable law
+        changes. The current version is published on this page.

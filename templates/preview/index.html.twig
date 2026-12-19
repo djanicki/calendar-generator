@@ -24,7 +24,10 @@
                 {% endfor %}
             </div>
         </div>
-            <p class="terms-notice">{{ 'preview.terms_notice'|trans({'%link_start%': '<a href="/terms" target="_blank">', '%link_end%': '</a>'})|raw }}</p>
+            <p class="terms-notice">
+                {{ 'preview.terms_notice'|trans({'%link_start%': '<a href="' ~ path('app_terms') ~ '" target="_blank" rel="noopener">', '%link_end%': '</a>'})|raw }}
+                <a href="{{ path('app_privacy') }}" target="_blank" rel="noopener">{{ 'menu.privacy_policy'|trans }}</a>
+            </p>
         <div class="preview-actions">
 
             <a href="{{ path('app_home', {month: grid.month, year: grid.year, first_day: grid.startDayOfWeek, template: template}) }}" class="btn btn-secondary">

@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ app.request.locale }}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}{{ 'app.title'|trans }}{% endblock %}</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📅</text></svg>">
         
         {% block stylesheets %}
@@ -35,6 +32,7 @@
                         <li><a href="{{ path('app_home') }}" class="{{ app.current_route == 'app_home' ? 'active' : '' }}">{{ 'menu.home'|trans }}</a></li>
                         <li><a href="{{ path('app_about') }}" class="{{ app.current_route == 'app_about' ? 'active' : '' }}">{{ 'menu.about'|trans }}</a></li>
                         <li><a href="{{ path('app_terms') }}" class="{{ app.current_route == 'app_terms' ? 'active' : '' }}">{{ 'menu.terms_and_conditions'|trans }}</a></li>
+                        <li><a href="{{ path('app_privacy') }}" class="{{ app.current_route == 'app_privacy' ? 'active' : '' }}">{{ 'menu.privacy_policy'|trans }}</a></li>
                     </ul>
 
                     <div class="lang-selector" aria-label="Language selector">
@@ -65,7 +63,14 @@
         
         <footer class="footer">
             <div class="container text-center">
-                <p>&copy; {{ 'now'|date('Y') }} Dawid Janicki.</p>
+                {% if legal_operator_name is not empty %}
+                    <p>&copy; {{ 'now'|date('Y') }} {{ legal_operator_name }}.</p>
+                {% endif %}
+                <p>
+                    <a href="{{ path('app_terms') }}">{{ 'menu.terms_and_conditions'|trans }}</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="{{ path('app_privacy') }}">{{ 'menu.privacy_policy'|trans }}</a>
+                </p>
             </div>
         </footer>
 
