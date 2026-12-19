@@ -2,6 +2,10 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
+    # Only trust forwarded client IPs from proxies listed in SYMFONY_TRUSTED_PROXIES.
+    trusted_proxies: '%env(default::SYMFONY_TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for']
+
     rate_limiter:
         calendar_generation:
             policy: 'token_bucket'
