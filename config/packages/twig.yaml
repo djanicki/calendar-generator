@@ -1,5 +1,12 @@
 twig:
     file_name_pattern: '*.twig'
+    globals:
+        legal_operator_name: '%env(APP_OPERATOR_NAME)%'
+        legal_operator_email: '%env(APP_OPERATOR_EMAIL)%'
+        legal_hosting_provider: '%env(APP_HOSTING_PROVIDER_NAME)%'
+        legal_hosting_region: '%env(APP_HOSTING_REGION)%'
+        legal_hosting_backup_retention: '%env(APP_HOSTING_BACKUP_RETENTION)%'
+        legal_hosting_log_retention: '%env(APP_HOSTING_LOG_RETENTION)%'
 
 when@test:
     twig:

@@ -2,15 +2,30 @@ menu:
   home: "Home"
   about: "About"
   terms_and_conditions: "Terms and Conditions"
+  privacy_policy: "Privacy Policy"
 
 app:
   title: "Calendar Generator"
 
 about:
   page_title: "About"
-  heading: "About Calendar Generator"
-  description: "This application allows you to easily create and print personalized calendars. Our goal is to provide a clean, user-friendly interface that focuses on simplicity and efficiency."
-  coming_soon: "More details about features and development will be added here soon."
+  heading: "Calendar Generator"
+  description: >
+    This is my personal hobby project, presented as part of my software
+    development portfolio. It is not intended to generate profit, directly or
+    indirectly, does not use advertising or donations, and does not promote
+    services or seek clients.
+  features_heading: "How the generator works"
+  features: >
+    Choose a month, year, the first day of the week, and one of two templates:
+    modern or classic. You can preview the calendar and download it as a PNG
+    image. No account or email address is required.
+  scope_heading: "Project scope"
+  scope: >
+    The calendar shows the day layout for the selected month. It does not include
+    a list of public holidays or personal events. Check the generated file before
+    using or printing it. This is a hobby project, so its features and
+    availability may change.
 
 download:
   page_title: "Your Calendar is Ready"

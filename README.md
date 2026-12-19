@@ -23,6 +23,12 @@ The calendar generation rate limit uses Symfony's resolved client IP. Requests a
 
 When deploying behind a reverse proxy, set `SYMFONY_TRUSTED_PROXIES` to the exact proxy IP addresses or CIDR ranges. Configure the proxy to overwrite or safely append `X-Forwarded-For`. Do not trust all proxies or a network range that also contains untrusted clients. For direct deployments, leave the setting empty.
 
+## Public legal pages and data retention
+
+The legal pages read operator and hosting details from environment variables. Set `APP_OPERATOR_NAME`, `APP_OPERATOR_EMAIL`, `APP_HOSTING_PROVIDER_NAME`, and `APP_HOSTING_REGION` in the hosting environment. Set `APP_HOSTING_BACKUP_RETENTION` and `APP_HOSTING_LOG_RETENTION` after confirming the periods for the selected hosting plan. For local development, use `.env.local`; do not put actual values in the tracked `.env` file.
+
+Expired calendar records and files are removed by `php bin/console app:cleanup-expired-calendars --env=prod`. Configure the hosting scheduler to run this command every 15 minutes using the same production environment as the web application. The cleanup command does not run automatically until that schedule is configured.
+
 ## Disclaimer
 
 This software is provided "as is", without warranty of any kind. Use it at your own risk. The authors are not responsible for any data loss, system damage, financial loss, or other consequences resulting from the use of this software.

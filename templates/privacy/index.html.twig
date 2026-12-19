@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'privacy.page_title'|trans({}, 'legal') }} - {{ 'app.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="terms-page-layout legal-page">
+        <div class="container terms-container">
+            <article class="terms-content">
+                <header class="terms-header">
+                    <h1>{{ 'privacy.page_title'|trans({}, 'legal') }}</h1>
+                    <p class="last-updated">{{ 'privacy.last_updated'|trans({}, 'legal') }}</p>
+                </header>
+
+                <p>{{ 'privacy.intro'|trans({}, 'legal') }}</p>
+
+                <section class="terms-section">
+                    <h2>{{ 'privacy.controller.title'|trans({}, 'legal') }}</h2>
+                    {% if legal_operator_name is not empty %}
+                        <p>{{ 'privacy.controller.name'|trans({'%name%': legal_operator_name}, 'legal') }}</p>
+                    {% else %}
+                        <p>{{ 'legal.configuration_missing'|trans({}, 'legal') }}</p>
+                    {% endif %}
+                    <p>
+                        {{ 'legal.contact_label'|trans({}, 'legal') }}
+                        {% if legal_operator_email is not empty %}
+                            <a href="mailto:{{ legal_operator_email }}">{{ legal_operator_email }}</a>
+                        {% else %}
+                            {{ 'legal.configuration_missing'|trans({}, 'legal') }}
+                        {% endif %}
+                    </p>
+                </section>
+
+                {% for section in ['data', 'purposes', 'recipients', 'retention', 'cookies', 'rights', 'changes'] %}
+                    <section class="terms-section" id="{{ section }}">
+                        <h2>{{ ('privacy.sections.' ~ section ~ '.title')|trans({}, 'legal') }}</h2>
+                        {% if section == 'recipients' %}
+                            <p>
+                                {% if legal_hosting_provider is not empty and legal_hosting_region is not empty %}
+                                    {{ 'privacy.sections.recipients.provider'|trans({'%provider%': legal_hosting_provider, '%region%': legal_hosting_region}, 'legal') }}
+                                {% else %}
+                                    {{ 'privacy.sections.recipients.provider_unconfigured'|trans({}, 'legal') }}
+                                {% endif %}
+                            </p>
+                            <p>{{ 'privacy.sections.recipients.content'|trans({}, 'legal') }}</p>
+                        {% elseif section == 'retention' %}
+                            <p>{{ 'privacy.sections.retention.content'|trans({}, 'legal') }}</p>
+                            <p>
+                                {% if legal_hosting_backup_retention is not empty %}
+                                    {{ 'privacy.sections.retention.backups'|trans({'%period%': legal_hosting_backup_retention}, 'legal') }}
+                                {% else %}
+                                    {{ 'privacy.sections.retention.backups_unconfigured'|trans({}, 'legal') }}
+                                {% endif %}
+                            </p>
+                            <p>
+                                {% if legal_hosting_log_retention is not empty %}
+                                    {{ 'privacy.sections.retention.logs'|trans({'%period%': legal_hosting_log_retention}, 'legal') }}
+                                {% else %}
+                                    {{ 'privacy.sections.retention.logs_unconfigured'|trans({}, 'legal') }}
+                                {% endif %}
+                            </p>
+                        {% else %}
+                            <p>{{ ('privacy.sections.' ~ section ~ '.content')|trans({}, 'legal') }}</p>
+                        {% endif %}
+                    </section>
+                {% endfor %}
+
+                <p><a href="{{ path('app_terms') }}">{{ 'menu.terms_and_conditions'|trans }}</a></p>
+            </article>
+        </div>
+    </div>
+{% endblock %}
